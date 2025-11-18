@@ -6,7 +6,6 @@ using Ocelot.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Load Ocelot config
 builder.Configuration.AddJsonFile("ocelot.json", optional: false, reloadOnChange: true);
 
 // Add JWT Authentication
@@ -26,14 +25,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
-// Add Ocelot
 builder.Services.AddOcelot();
 
 var app = builder.Build();
 
 app.UseHttpsRedirection();
 
-// Use Authentication + Authorization BEFORE Ocelot
 app.UseAuthentication();
 app.UseAuthorization();
 
